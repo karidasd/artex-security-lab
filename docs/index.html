@@ -30,6 +30,8 @@
     <button class="tab-btn" data-tab="tab-copilot" role="tab" data-i18n="tabCopilot">🤖 AI Planner &amp; SOC Copilot</button>
     <button class="tab-btn" data-tab="tab-arena" role="tab" data-i18n="tabArena">⚔️ Multi-Agent Arena (Red vs Blue)</button>
     <button class="tab-btn" data-tab="tab-llmsec" role="tab" data-i18n="tabLlmSec">🔒 OWASP LLM Guardrails Lab</button>
+    <button class="tab-btn" data-tab="tab-mitre" role="tab">🗺️ MITRE Heatmap &amp; Trends</button>
+    <button class="tab-btn" data-tab="tab-quiz" role="tab">🎯 SOC Analyst Challenge</button>
   </nav>
 
   <main class="container">
@@ -246,6 +248,57 @@
         </div>
       </section>
     </div>
+    <!-- ==================== TAB 5: MITRE HEATMAP & SCORE TRENDS ==================== -->
+    <div id="tab-mitre" class="tab-panel">
+      <section class="panel" style="margin-bottom:1.25rem;">
+        <div class="panel-header">
+          <div>
+            <h2>🗺️ MITRE ATT&amp;CK Defensive Coverage Heatmap</h2>
+            <p class="hint" style="margin-bottom:0;">
+              Ενεργοποίησε τα αμυντικά controls για να δεις σε πραγματικό χρόνο πώς αλλάζει η κάλυψη στο MITRE ATT&amp;CK Matrix.
+            </p>
+          </div>
+          <span id="mitreCoverageBadge" class="tag">COVERAGE: 0%</span>
+        </div>
+        <div id="heatmapControls" class="control-pills"></div>
+        <div id="mitreMatrix" class="mitre-matrix"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>📈 Automated Security Score Trend (from GitHub Actions)</h2>
+            <p class="hint" style="margin-bottom:0;">
+              Δεδομένα από <code>docs/history.json</code> — ενημερώνεται αυτόματα από το <code>artex-lab.yml</code> workflow.
+            </p>
+          </div>
+          <span id="trendLatestBadge" class="tag">LATEST: —</span>
+        </div>
+        <div class="graph-wrapper">
+          <svg id="trendChart" viewBox="0 0 860 240" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 6: SOC ANALYST CHALLENGE ==================== -->
+    <div id="tab-quiz" class="tab-panel">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>🎯 SOC Analyst Log Investigation Challenge</h2>
+            <p class="hint" style="margin-bottom:0;">
+              Ανάλυσε το SIEM/HTTP log και διάλεξε τη σωστή επίθεση (MITRE ATT&amp;CK) &amp; την πρώτη κίνηση containment.
+            </p>
+          </div>
+          <div class="action-row">
+            <span id="quizProgressBadge" class="tag">CASE 1 / 5</span>
+            <span id="quizScoreBadge" class="tag">SCORE: 0</span>
+          </div>
+        </div>
+
+        <div id="quizBody" class="quiz-body"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -256,5 +309,6 @@
 
   <script src="app.js"></script>
   <script src="llm-modules.js"></script>
+  <script src="advanced-modules.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ on:
     - cron: "0 6 * * 1"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   security-lab:
@@ -114,6 +114,18 @@ jobs:
           if [ -f reports/ai-remediation.md ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
             cat reports/ai-remediation.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Update Security Score History
+        if: success()
+        run: |
+          python3 scripts/update_history.py --report reports/audit-report.json --history docs/history.json
+          if [ -n "$(git status --porcelain docs/history.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add docs/history.json
+            git commit -m "chore: update security score history [skip ci]"
+            git push
           fi
 
       - name: Upload Security Lab Report Artifact
