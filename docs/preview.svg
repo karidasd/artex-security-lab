@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101b" />
+      <stop offset="55%" stop-color="#111a2e" />
+      <stop offset="100%" stop-color="#0b101b" />
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="glowCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.15" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.45" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" rx="16" />
+  <rect width="1200" height="630" fill="url(#grid)" rx="16" />
+  <rect x="2" y="2" width="1196" height="626" fill="none" stroke="#26344f" stroke-width="2" rx="15" />
+
+  <!-- Top Header Bar -->
+  <rect x="24" y="24" width="1152" height="72" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+  <rect x="44" y="42" width="84" height="36" rx="8" fill="url(#brandGrad)" />
+  <text x="86" y="66" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="800" letter-spacing="1.5">ARTEX</text>
+  <text x="144" y="57" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">ARTEX Security Lab — Purple Team Intrusion &amp; Defense Simulator</text>
+  <text x="144" y="79" fill="#93a4c3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">MITRE ATT&amp;CK Kill-Chain Graph  ·  Automated GitHub Actions AppSec Lab</text>
+
+  <!-- Live Pill -->
+  <rect x="975" y="44" width="180" height="32" rx="16" fill="#052e16" stroke="#22c55e" stroke-width="1.2" />
+  <circle cx="997" cy="60" r="5" fill="#22c55e" />
+  <text x="1074" y="65" text-anchor="middle" fill="#86efac" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">LIVE ON GITHUB PAGES</text>
+
+  <!-- KPI Row -->
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="24" y="114" width="273" height="82" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+    <text x="44" y="142" fill="#93a4c3" font-size="12" font-weight="600" letter-spacing="1">RISK SCORE</text>
+    <text x="44" y="177" fill="#22c55e" font-size="28" font-weight="800">25 / 100</text>
+
+    <rect x="317" y="114" width="273" height="82" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+    <text x="337" y="142" fill="#93a4c3" font-size="12" font-weight="600" letter-spacing="1">SIMULATION STATUS</text>
+    <text x="337" y="177" fill="#22c55e" font-size="28" font-weight="800">BLOCKED</text>
+
+    <rect x="610" y="114" width="273" height="82" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+    <text x="630" y="142" fill="#93a4c3" font-size="12" font-weight="600" letter-spacing="1">ACTIVE DEFENSES</text>
+    <text x="630" y="177" fill="#38bdf8" font-size="28" font-weight="800">2 / 3</text>
+
+    <rect x="903" y="114" width="273" height="82" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+    <text x="923" y="142" fill="#93a4c3" font-size="12" font-weight="600" letter-spacing="1">SIEM / IDS ALERTS</text>
+    <text x="923" y="177" fill="#f59e0b" font-size="28" font-weight="800">2</text>
+  </g>
+
+  <!-- Kill-Chain Graph Panel -->
+  <rect x="24" y="214" width="1152" height="224" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+  <text x="46" y="246" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Asset &amp; Kill-Chain Exploration Graph</text>
+  <rect x="44" y="264" width="1112" height="154" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2" />
+
+  <!-- Connecting Edges -->
+  <line x1="258" y1="341" x2="388" y2="341" stroke="#f59e0b" stroke-width="3.5" />
+  <line x1="578" y1="341" x2="678" y2="341" stroke="#22c55e" stroke-width="3.5" stroke-dasharray="7,6" />
+  <line x1="868" y1="341" x2="958" y2="341" stroke="#334155" stroke-width="3" stroke-dasharray="7,6" />
+
+  <!-- Node 1: Edge / WAF -->
+  <rect x="78" y="295" width="180" height="92" rx="12" fill="#162033" stroke="#f59e0b" stroke-width="2.5" />
+  <text x="168" y="332" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Edge / WAF</text>
+  <text x="168" y="358" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">PROBED · T1595</text>
+
+  <!-- Node 2: Web App / API (Blocked) -->
+  <rect x="388" y="295" width="190" height="92" rx="12" fill="#0d261a" stroke="#22c55e" stroke-width="3" />
+  <text x="483" y="332" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Web App / API</text>
+  <text x="483" y="358" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="800">BLOCKED · T1190</text>
+
+  <!-- Node 3: Auth Session -->
+  <rect x="678" y="295" width="190" height="92" rx="12" fill="#121a2a" stroke="#334155" stroke-width="2" />
+  <text x="773" y="332" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Auth Session</text>
+  <text x="773" y="358" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="13">SAFE · T1078</text>
+
+  <!-- Node 4: PostgreSQL DB -->
+  <rect x="958" y="295" width="176" height="92" rx="12" fill="#121a2a" stroke="#334155" stroke-width="2" />
+  <text x="1046" y="332" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">PostgreSQL DB</text>
+  <text x="1046" y="358" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="13">SAFE · T1005</text>
+
+  <!-- SIEM Telemetry Panel -->
+  <rect x="24" y="456" width="1152" height="150" rx="12" fill="#121a2a" stroke="#26344f" stroke-width="1.5" />
+  <text x="46" y="486" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Live SIEM / IDS Telemetry &amp; Detection Rules</text>
+
+  <rect x="44" y="502" width="1112" height="38" rx="6" fill="#1e1a10" stroke="#f59e0b" stroke-width="1" />
+  <text x="60" y="526" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="13">[11:24:02 UTC] [WAF-SQLI-ANOMALY] Anomalous input signature detected on /api/login (MITRE T1595)</text>
+
+  <rect x="44" y="550" width="1112" height="38" rx="6" fill="#0b2316" stroke="#22c55e" stroke-width="1" />
+  <text x="60" y="574" fill="#86efac" font-family="ui-monospace, Consolas, monospace" font-size="13">[11:24:03 UTC] [APP-AUTH-ANOMALY] BLOCKED — Parameterized queries bound input strictly as data; intrusion halted.</text>
+</svg>

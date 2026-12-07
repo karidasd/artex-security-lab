@@ -1,8 +1,14 @@
 # ARTEX Security Lab
 
+[![Deploy Purple Team Simulator](https://github.com/karidasd/artex-security-lab/actions/workflows/pages.yml/badge.svg)](https://github.com/karidasd/artex-security-lab/actions/workflows/pages.yml)
+[![ARTEX Automated Security Lab](https://github.com/karidasd/artex-security-lab/actions/workflows/artex-lab.yml/badge.svg)](https://github.com/karidasd/artex-security-lab/actions/workflows/artex-lab.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Simulator-GitHub%20Pages-22c55e?style=flat&logo=github)](https://karidasd.github.io/artex-security-lab/)
+
 An automated **GitHub-native AppSec & Purple Team Lab** integrating **[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)** workflows, an isolated **GitHub Actions Security Audit Lab**, and a live interactive **MITRE ATT&CK Intrusion & Defense Simulator** hosted on GitHub Pages.
 
-> **Live Simulator (GitHub Pages):** `https://karidasd.github.io/artex-security-lab/` *(enable GitHub Pages → Source: GitHub Actions in repository Settings)*
+### 🚀 [Launch Live Purple Team Simulator →](https://karidasd.github.io/artex-security-lab/)
+
+[![ARTEX Security Lab — Purple Team Simulator Preview](docs/preview.svg)](https://karidasd.github.io/artex-security-lab/)
 
 ---
 
