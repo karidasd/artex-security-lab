@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTEX Security Lab — Purple Team Intrusion &amp; Defense Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">ARTEX</div>
+      <div>
+        <h1 data-i18n="title">ARTEX Security Lab — Προσομοιωτής Εισβολής &amp; Άμυνας</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          Purple Team / MITRE ATT&amp;CK Educational Simulator &amp; Automated AppSec Lab
+        </p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="langToggle" class="btn btn-ghost" title="Switch Language">EN / EL</button>
+      <button id="exportBtn" class="btn btn-secondary" data-i18n="exportBtn">Εξαγωγή Report (.md)</button>
+      <a class="btn btn-ghost" href="https://github.com/karidasd/artex-security-lab" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Metrics Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiRisk">Δείκτης Κινδύνου</span>
+        <strong id="kpiRisk" class="kpi-value neutral">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiStatus">Κατάσταση Προσομοίωσης</span>
+        <strong id="kpiStatus" class="kpi-value neutral" data-i18n="statusReady">Έτοιμο</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiDefenses">Ενεργές Άμυνες</span>
+        <strong id="kpiDefenses" class="kpi-value ok">0 / 3</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiAlerts">SIEM / IDS Alerts</span>
+        <strong id="kpiAlerts" class="kpi-value neutral">0</strong>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <!-- Left Control Column -->
+      <aside class="panel controls-panel">
+        <h2 data-i18n="scenarioHeading">1. Σενάριο Εισβολής (MITRE ATT&amp;CK)</h2>
+        <div id="scenarioList" class="scenario-list"></div>
+
+        <hr class="divider" />
+
+        <h2 data-i18n="defensesHeading">2. Αμυντικοί Μηχανισμοί (Blue Team)</h2>
+        <p class="hint" data-i18n="defensesHint">
+          Ενεργοποίησε ή απενεργοποίησε άμυνες και τρέξε ξανά την προσομοίωση για να δεις πού μπλοκάρεται η επίθεση.
+        </p>
+        <div id="defenseList" class="defense-list"></div>
+
+        <div class="action-row">
+          <button id="runBtn" class="btn btn-primary" data-i18n="runBtn">▶ Εκτέλεση Προσομοίωσης</button>
+          <button id="resetBtn" class="btn btn-ghost" data-i18n="resetBtn">↺ Επαναφορά</button>
+        </div>
+      </aside>
+
+      <!-- Right Visualization + Telemetry Column -->
+      <div class="main-stage">
+        <!-- Dual Graph Canvas -->
+        <section class="panel graph-panel">
+          <div class="panel-header">
+            <h2 data-i18n="graphHeading">Asset &amp; Kill-Chain Exploration Graph</h2>
+            <div class="legend">
+              <span class="dot idle"></span><span data-i18n="legIdle">Αδρανές</span>
+              <span class="dot active"></span><span data-i18n="legProbe">Δοκιμή</span>
+              <span class="dot compromised"></span><span data-i18n="legComp">Παραβίαση</span>
+              <span class="dot blocked"></span><span data-i18n="legBlocked">Μπλοκαρίστηκε</span>
+            </div>
+          </div>
+          <div class="graph-wrapper">
+            <svg id="attackGraph" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div id="stageDetail" class="stage-detail" data-i18n="stagePlaceholder">
+            Επίλεξε ένα σενάριο και πάτησε «Εκτέλεση Προσομοίωσης» για να δεις βήμα-βήμα την εξέλιξη και τα αμυντικά μέτρα.
+          </div>
+        </section>
+
+        <!-- SIEM Telemetry Log -->
+        <section class="panel telemetry-panel">
+          <div class="panel-header">
+            <h2 data-i18n="siemHeading">Live SIEM / IDS Telemetry &amp; Detection Rules</h2>
+            <span id="mitreTags" class="mitre-tags"></span>
+          </div>
+          <div id="siemLog" class="siem-log">
+            <div class="log-empty" data-i18n="logEmpty">Αναμονή εκκίνησης προσομοίωσης...</div>
+          </div>
+        </section>
+
+        <!-- Remediation Panel -->
+        <section class="panel remediation-panel">
+          <h2 data-i18n="remediationHeading">Προτάσεις Θωράκισης (Blue Team Remediation)</h2>
+          <ul id="remediationList" class="remediation-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footerNote">
+      Εκπαιδευτικό &amp; αμυντικό περιβάλλον προσομοίωσης (Breach &amp; Attack Simulation). Δεν εκτελεί πραγματικές επιθέσεις. Powered by ARTEX Security Lab.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

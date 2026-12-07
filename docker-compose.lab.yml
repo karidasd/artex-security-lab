@@ -1,0 +1,9 @@
+# Optional local isolated vulnerable lab target for testing ARTEX safely.
+# Bound strictly to 127.0.0.1 so it is never exposed to external networks.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: artex-lab-juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped

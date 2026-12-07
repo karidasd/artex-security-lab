@@ -1,0 +1,76 @@
+# ARTEX Security Lab
+
+An automated **GitHub-native AppSec & Purple Team Lab** integrating **[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)** workflows, an isolated **GitHub Actions Security Audit Lab**, and a live interactive **MITRE ATT&CK Intrusion & Defense Simulator** hosted on GitHub Pages.
+
+> **Live Simulator (GitHub Pages):** `https://karidasd.github.io/artex-security-lab/` *(enable GitHub Pages → Source: GitHub Actions in repository Settings)*
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User / Schedule] --> GA[GitHub Actions Runner]
+    GA -->|isolated-lab mode| JS[OWASP Juice Shop Container]
+    GA -->|staging-url mode| ST[Your Authorized Staging App]
+    GA -->|Optional LLM Secrets| AX[Upstream BaaRai/ARTEX Stack]
+    GA --> AU[Defensive Posture Auditor]
+    AU --> RP[GitHub Actions Summary & Artifacts]
+
+    P[Push to main] --> GP[GitHub Pages]
+    GP --> SIM[Interactive Purple Team Simulator]
+```
+
+## What's Included
+
+1. **Interactive Purple Team Intrusion & Defense Simulator (`docs/`)**
+   * Deployed automatically to **GitHub Pages** via `.github/workflows/pages.yml`.
+   * Simulates 4 MITRE ATT&CK kill-chains (*SQLi → Auth Bypass*, *Phishing → Credential Stuffing → Lateral Movement*, *SSRF → Cloud Metadata → IAM Escalation*, *API BOLA/IDOR → Data Harvesting*).
+   * Interactive **Blue Team defense toggles** (WAF, Parameterized Queries, FIDO2 MFA, IMDSv2, Network Segmentation, Object-Level AuthZ) with live SVG asset/kill-chain graph, synthetic SIEM/IDS telemetry, Risk Score, and **Markdown Report Export**.
+   * Bilingual interface (**EL / EN**).
+
+2. **Automated Security Lab Workflow (`.github/workflows/artex-lab.yml`)**
+   * Runs 100% inside GitHub Actions (no local Docker required).
+   * **`isolated-lab` mode (default):** Spins up an ephemeral `bkimminich/juice-shop` container inside the isolated GitHub runner, audits its HTTP defensive posture, and publishes a Markdown report to the **Actions Summary** & downloadable artifacts.
+   * **`staging-url` mode:** Audits your own authorized staging URL on demand.
+   * **Optional `boot_artex_engine` toggle:** Dynamically clones and boots upstream `BaaRai/ARTEX` using your configured LLM API key from GitHub Secrets.
+
+3. **Local Isolated Lab Target (`docker-compose.lab.yml`)**
+   * Optional Docker Compose file to launch a local `127.0.0.1:3000` OWASP Juice Shop target if you ever run ARTEX locally.
+
+---
+
+## Quick Setup on GitHub (No Local Tools Needed)
+
+### 1. Enable the Live Simulator (GitHub Pages)
+1. Go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Wait ~1 minute for the **Deploy Purple Team Simulator to GitHub Pages** workflow to finish, then open:
+   `https://karidasd.github.io/artex-security-lab/`
+
+### 2. Run the Automated Security Lab
+1. Go to the **Actions** tab → **ARTEX Automated Security Lab**.
+2. Click **Run workflow**.
+3. Choose:
+   * `isolated-lab` to test against an isolated OWASP Juice Shop container, or
+   * `staging-url` and enter your own authorized staging URL.
+4. View the generated **Security Assessment Report** directly in the workflow run's **Summary** tab (or download the `artex-security-lab-report` artifact).
+
+### 3. (Optional) Connect an LLM API Key for BaaRai/ARTEX
+To enable `boot_artex_engine: true`, add one of the following secrets in **Settings → Secrets and variables → Actions**:
+* `OPENAI_API_KEY`
+* `ANTHROPIC_API_KEY`
+* `GEMINI_API_KEY`
+
+Never commit `.env` files or API keys to the repository.
+
+---
+
+## Ethical & Authorized Use Notice
+
+This repository is strictly for **educational, defensive, and authorized security testing** on isolated lab environments or systems you own and have explicit permission to test. Do not target third-party systems without written authorization.
+
+## License
+
+* This repository's simulator, scripts, and workflows are licensed under the **MIT License** (see `LICENSE`).
+* Upstream **[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)** is licensed under **AGPL-3.0**.

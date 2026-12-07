@@ -1,0 +1,121 @@
+name: ARTEX Automated Security Lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode (isolated-lab runs local OWASP Juice Shop; staging-url audits your own authorized app)"
+        required: true
+        default: "isolated-lab"
+        type: choice
+        options:
+          - isolated-lab
+          - staging-url
+      target_url:
+        description: "Your authorized staging URL (used only when mode = staging-url)"
+        required: false
+        default: ""
+        type: string
+      boot_artex_engine:
+        description: "Also pull and verify BaaRai/ARTEX Docker stack (requires LLM API key in GitHub Secrets)"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    # Weekly isolated lab verification every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  security-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine Target URL
+        id: target
+        run: |
+          MODE="${{ github.event.inputs.mode || 'isolated-lab' }}"
+          echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = "staging-url" ]; then
+            URL="${{ github.event.inputs.target_url }}"
+            if [ -z "$URL" ]; then
+              echo "::error::target_url is required when mode is staging-url."
+              exit 1
+            fi
+            echo "url=${URL}" >> "$GITHUB_OUTPUT"
+          else
+            echo "url=http://127.0.0.1:3000" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Start Isolated Lab Target (OWASP Juice Shop)
+        if: steps.target.outputs.mode == 'isolated-lab'
+        run: |
+          docker run -d --name juice-shop -p 127.0.0.1:3000:3000 bkimminich/juice-shop:latest
+          echo "Waiting for isolated lab target to become healthy..."
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000 > /dev/null; then
+              echo "Juice Shop is up!"
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Optionally Boot Upstream BaaRai/ARTEX Stack
+        id: artex
+        if: github.event.inputs.boot_artex_engine == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] && [ -z "$ANTHROPIC_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "status=skipped (no LLM API key secret configured)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git clone --depth 1 https://github.com/BaaRai/ARTEX.git upstream-artex
+          cd upstream-artex
+          cp .env.example .env
+          echo "POSTGRES_PASSWORD=artex_ci_ephemeral_$(date +%s)" >> .env
+          [ -n "$OPENAI_API_KEY" ] && echo "OPENAI_API_KEY=${OPENAI_API_KEY}" >> .env
+          [ -n "$ANTHROPIC_API_KEY" ] && echo "ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}" >> .env
+          [ -n "$GEMINI_API_KEY" ] && echo "GEMINI_API_KEY=${GEMINI_API_KEY}" >> .env
+          docker compose up -d --build
+          sleep 10
+          docker compose ps
+          echo "status=running (BaaRai/ARTEX stack initialized)" >> "$GITHUB_OUTPUT"
+
+      - name: Run Defensive Security Posture Audit
+        run: |
+          ARTEX_STATUS="${{ steps.artex.outputs.status || 'baseline-only (enable boot_artex_engine for full LLM agent stack)' }}"
+          python3 scripts/defensive_audit.py \
+            --target "${{ steps.target.outputs.url }}" \
+            --mode "${{ steps.target.outputs.mode }}" \
+            --artex-status "${ARTEX_STATUS}" \
+            --out-dir reports
+
+      - name: Publish Report to GitHub Actions Summary
+        if: always()
+        run: |
+          if [ -f reports/audit-report.md ]; then
+            cat reports/audit-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Security Lab Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artex-security-lab-report
+          path: reports/
+          retention-days: 30
+
+      - name: Cleanup Containers
+        if: always()
+        run: |
+          docker rm -f juice-shop 2>/dev/null || true
+          if [ -d upstream-artex ]; then
+            cd upstream-artex && docker compose down -v 2>/dev/null || true
+          fi

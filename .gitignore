@@ -1,0 +1,19 @@
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Reports & local artifacts
+reports/
+*.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cloned upstream ARTEX (pulled dynamically during lab runs)
+upstream-artex/
