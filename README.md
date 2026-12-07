@@ -29,15 +29,15 @@ flowchart LR
 
 ## What's Included
 
-1. **Interactive Purple Team Intrusion & Defense Simulator (`docs/`)**
-   * Deployed automatically to **GitHub Pages** via `.github/workflows/pages.yml`.
-   * Simulates 4 MITRE ATT&CK kill-chains (*SQLi → Auth Bypass*, *Phishing → Credential Stuffing → Lateral Movement*, *SSRF → Cloud Metadata → IAM Escalation*, *API BOLA/IDOR → Data Harvesting*).
-   * Interactive **Blue Team defense toggles** (WAF, Parameterized Queries, FIDO2 MFA, IMDSv2, Network Segmentation, Object-Level AuthZ) with live SVG asset/kill-chain graph, synthetic SIEM/IDS telemetry, Risk Score, and **Markdown Report Export**.
-   * Bilingual interface (**EL / EN**).
+1. **Interactive AI Purple Team & LLM Security Suite (`docs/` — Live on GitHub Pages)**
+   * **🛡️ Kill-Chain Simulator:** 4 MITRE ATT&CK scenarios (*SQLi → Auth Bypass*, *Phishing → Credential Stuffing → Lateral Movement*, *SSRF → Cloud Metadata → IAM Escalation*, *API BOLA/IDOR → Data Harvesting*) with Blue Team defense toggles, live SVG graph, SIEM telemetry, EL/EN toggle, and Markdown report export.
+   * **🤖 AI Planner & SOC Copilot:** Enter any app stack (e.g., *Next.js + Express + PostgreSQL + JWT + S3*) to generate an ARTEX-style Planner → Worker decomposition, Threat Model, Sigma YAML detection rule, and hardening code — works out-of-the-box offline **or live with your own Gemini / OpenAI API key (BYOK in browser `sessionStorage`)**.
+   * **⚔️ Multi-Agent Arena (Red Planner vs Blue Defender):** Split-screen animated Purple Team loop where the Red Planner proposes scoped hypotheses and the Blue Defender responds in real time with Sigma rules and hardening patches.
+   * **🔒 OWASP LLM Guardrails Lab:** Interactive sandbox for *Direct/Indirect Prompt Injection*, *Excessive Agency / Out-of-Scope Tool Calls*, and *Sensitive Data Leakage* with toggleable ARTEX Guardrails (System Prompt Isolation, Scope/Deny Policy, Human-in-the-Loop Gate, Output DLP Filter).
 
-2. **Automated Security Lab Workflow (`.github/workflows/artex-lab.yml`)**
+2. **Automated Security Lab & AI Auto-Remediation (`.github/workflows/artex-lab.yml`)**
    * Runs 100% inside GitHub Actions (no local Docker required).
-   * **`isolated-lab` mode (default):** Spins up an ephemeral `bkimminich/juice-shop` container inside the isolated GitHub runner, audits its HTTP defensive posture, and publishes a Markdown report to the **Actions Summary** & downloadable artifacts.
+   * **`isolated-lab` mode (default):** Spins up an ephemeral `bkimminich/juice-shop` container inside the isolated GitHub runner, audits its HTTP defensive posture, and generates ready-to-apply **AI Auto-Remediation patches** (`scripts/ai_remediate.py` — powered by Gemini/OpenAI via GitHub Secrets, with deterministic fallback) directly in the **Actions Summary**.
    * **`staging-url` mode:** Audits your own authorized staging URL on demand.
    * **Optional `boot_artex_engine` toggle:** Dynamically clones and boots upstream `BaaRai/ARTEX` using your configured LLM API key from GitHub Secrets.
 

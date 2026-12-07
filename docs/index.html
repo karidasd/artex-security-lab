@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARTEX Security Lab — Purple Team Intrusion &amp; Defense Simulator</title>
+  <title>ARTEX Security Lab — AI Purple Team &amp; LLM Security Suite</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,9 +11,9 @@
     <div class="brand">
       <div class="brand-badge">ARTEX</div>
       <div>
-        <h1 data-i18n="title">ARTEX Security Lab — Προσομοιωτής Εισβολής &amp; Άμυνας</h1>
+        <h1 data-i18n="title">ARTEX Security Lab — AI Purple Team &amp; LLM Suite</h1>
         <p class="subtitle" data-i18n="subtitle">
-          Purple Team / MITRE ATT&amp;CK Educational Simulator &amp; Automated AppSec Lab
+          MITRE ATT&amp;CK Simulator · AI Planner Copilot · Multi-Agent Arena · OWASP LLM Guardrails
         </p>
       </div>
     </div>
@@ -24,94 +24,237 @@
     </div>
   </header>
 
+  <!-- Primary Mode Navigation Tabs -->
+  <nav class="tabbar" role="tablist">
+    <button class="tab-btn active" data-tab="tab-sim" role="tab" data-i18n="tabSim">🛡️ Kill-Chain Simulator</button>
+    <button class="tab-btn" data-tab="tab-copilot" role="tab" data-i18n="tabCopilot">🤖 AI Planner &amp; SOC Copilot</button>
+    <button class="tab-btn" data-tab="tab-arena" role="tab" data-i18n="tabArena">⚔️ Multi-Agent Arena (Red vs Blue)</button>
+    <button class="tab-btn" data-tab="tab-llmsec" role="tab" data-i18n="tabLlmSec">🔒 OWASP LLM Guardrails Lab</button>
+  </nav>
+
   <main class="container">
-    <!-- KPI Metrics Strip -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="kpiRisk">Δείκτης Κινδύνου</span>
-        <strong id="kpiRisk" class="kpi-value neutral">—</strong>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="kpiStatus">Κατάσταση Προσομοίωσης</span>
-        <strong id="kpiStatus" class="kpi-value neutral" data-i18n="statusReady">Έτοιμο</strong>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="kpiDefenses">Ενεργές Άμυνες</span>
-        <strong id="kpiDefenses" class="kpi-value ok">0 / 3</strong>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="kpiAlerts">SIEM / IDS Alerts</span>
-        <strong id="kpiAlerts" class="kpi-value neutral">0</strong>
-      </div>
-    </section>
-
-    <section class="workspace-grid">
-      <!-- Left Control Column -->
-      <aside class="panel controls-panel">
-        <h2 data-i18n="scenarioHeading">1. Σενάριο Εισβολής (MITRE ATT&amp;CK)</h2>
-        <div id="scenarioList" class="scenario-list"></div>
-
-        <hr class="divider" />
-
-        <h2 data-i18n="defensesHeading">2. Αμυντικοί Μηχανισμοί (Blue Team)</h2>
-        <p class="hint" data-i18n="defensesHint">
-          Ενεργοποίησε ή απενεργοποίησε άμυνες και τρέξε ξανά την προσομοίωση για να δεις πού μπλοκάρεται η επίθεση.
-        </p>
-        <div id="defenseList" class="defense-list"></div>
-
-        <div class="action-row">
-          <button id="runBtn" class="btn btn-primary" data-i18n="runBtn">▶ Εκτέλεση Προσομοίωσης</button>
-          <button id="resetBtn" class="btn btn-ghost" data-i18n="resetBtn">↺ Επαναφορά</button>
+    <!-- ==================== TAB 1: KILL-CHAIN SIMULATOR ==================== -->
+    <div id="tab-sim" class="tab-panel active">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiRisk">Δείκτης Κινδύνου</span>
+          <strong id="kpiRisk" class="kpi-value neutral">—</strong>
         </div>
-      </aside>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiStatus">Κατάσταση Προσομοίωσης</span>
+          <strong id="kpiStatus" class="kpi-value neutral" data-i18n="statusReady">Έτοιμο</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiDefenses">Ενεργές Άμυνες</span>
+          <strong id="kpiDefenses" class="kpi-value ok">0 / 3</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiAlerts">SIEM / IDS Alerts</span>
+          <strong id="kpiAlerts" class="kpi-value neutral">0</strong>
+        </div>
+      </section>
 
-      <!-- Right Visualization + Telemetry Column -->
-      <div class="main-stage">
-        <!-- Dual Graph Canvas -->
-        <section class="panel graph-panel">
-          <div class="panel-header">
-            <h2 data-i18n="graphHeading">Asset &amp; Kill-Chain Exploration Graph</h2>
-            <div class="legend">
-              <span class="dot idle"></span><span data-i18n="legIdle">Αδρανές</span>
-              <span class="dot active"></span><span data-i18n="legProbe">Δοκιμή</span>
-              <span class="dot compromised"></span><span data-i18n="legComp">Παραβίαση</span>
-              <span class="dot blocked"></span><span data-i18n="legBlocked">Μπλοκαρίστηκε</span>
+      <section class="workspace-grid">
+        <aside class="panel controls-panel">
+          <h2 data-i18n="scenarioHeading">1. Σενάριο Εισβολής (MITRE ATT&amp;CK)</h2>
+          <div id="scenarioList" class="scenario-list"></div>
+
+          <hr class="divider" />
+
+          <h2 data-i18n="defensesHeading">2. Αμυντικοί Μηχανισμοί (Blue Team)</h2>
+          <p class="hint" data-i18n="defensesHint">
+            Ενεργοποίησε ή απενεργοποίησε άμυνες και τρέξε ξανά την προσομοίωση για να δεις πού μπλοκάρεται η επίθεση.
+          </p>
+          <div id="defenseList" class="defense-list"></div>
+
+          <div class="action-row">
+            <button id="runBtn" class="btn btn-primary" data-i18n="runBtn">▶ Εκτέλεση Προσομοίωσης</button>
+            <button id="resetBtn" class="btn btn-ghost" data-i18n="resetBtn">↺ Επαναφορά</button>
+          </div>
+        </aside>
+
+        <div class="main-stage">
+          <section class="panel graph-panel">
+            <div class="panel-header">
+              <h2 data-i18n="graphHeading">Asset &amp; Kill-Chain Exploration Graph</h2>
+              <div class="legend">
+                <span class="dot idle"></span><span data-i18n="legIdle">Αδρανές</span>
+                <span class="dot active"></span><span data-i18n="legProbe">Δοκιμή</span>
+                <span class="dot compromised"></span><span data-i18n="legComp">Παραβίαση</span>
+                <span class="dot blocked"></span><span data-i18n="legBlocked">Μπλοκαρίστηκε</span>
+              </div>
             </div>
-          </div>
-          <div class="graph-wrapper">
-            <svg id="attackGraph" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet"></svg>
-          </div>
-          <div id="stageDetail" class="stage-detail" data-i18n="stagePlaceholder">
-            Επίλεξε ένα σενάριο και πάτησε «Εκτέλεση Προσομοίωσης» για να δεις βήμα-βήμα την εξέλιξη και τα αμυντικά μέτρα.
-          </div>
-        </section>
+            <div class="graph-wrapper">
+              <svg id="attackGraph" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+            <div id="stageDetail" class="stage-detail" data-i18n="stagePlaceholder">
+              Επίλεξε ένα σενάριο και πάτησε «Εκτέλεση Προσομοίωσης» για να δεις βήμα-βήμα την εξέλιξη και τα αμυντικά μέτρα.
+            </div>
+          </section>
 
-        <!-- SIEM Telemetry Log -->
-        <section class="panel telemetry-panel">
+          <section class="panel telemetry-panel">
+            <div class="panel-header">
+              <h2 data-i18n="siemHeading">Live SIEM / IDS Telemetry &amp; Detection Rules</h2>
+              <span id="mitreTags" class="mitre-tags"></span>
+            </div>
+            <div id="siemLog" class="siem-log">
+              <div class="log-empty" data-i18n="logEmpty">Αναμονή εκκίνησης προσομοίωσης...</div>
+            </div>
+          </section>
+
+          <section class="panel remediation-panel">
+            <h2 data-i18n="remediationHeading">Προτάσεις Θωράκισης (Blue Team Remediation)</h2>
+            <ul id="remediationList" class="remediation-list"></ul>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: AI PLANNER & SOC COPILOT ==================== -->
+    <div id="tab-copilot" class="tab-panel">
+      <section class="workspace-grid">
+        <aside class="panel">
+          <h2 data-i18n="copilotTitle">AI Planner &amp; Threat Modeling Copilot</h2>
+          <p class="hint" data-i18n="copilotDesc">
+            Περίγραψε την αρχιτεκτονική του app σου. Ο agent αναλύει το stack σε βήματα (όπως το ARTEX Planner) και παράγει Threat Model, Sigma detection rule &amp; κώδικα θωράκισης.
+          </p>
+
+          <label class="field-label" for="stackInput" data-i18n="stackLabel">Περιγραφή Stack / Εφαρμογής</label>
+          <textarea id="stackInput" class="textarea" rows="4" placeholder="π.χ. Next.js frontend + Express REST API + PostgreSQL + JWT Auth + AWS S3 uploads"></textarea>
+
+          <div class="chip-row">
+            <button class="chip" data-preset="Next.js + Express REST API + PostgreSQL + JWT Auth + S3">Next.js + API + PG</button>
+            <button class="chip" data-preset="FastAPI Microservices + Redis + MongoDB + OAuth2 + Docker">FastAPI + Mongo + OAuth2</button>
+            <button class="chip" data-preset="LLM RAG Chatbot + Vector DB + Internal Webhook Tools">LLM RAG + Tools</button>
+          </div>
+
+          <hr class="divider" />
+
+          <h2 data-i18n="llmModeHeading">LLM Engine Mode</h2>
+          <label class="field-label" for="llmProvider">Provider</label>
+          <select id="llmProvider" class="select">
+            <option value="demo">Built-in Offline Reasoning Engine (Zero API Key)</option>
+            <option value="gemini">Live Google Gemini API (BYOK — Browser Only)</option>
+            <option value="openai">Live OpenAI API (BYOK — Browser Only)</option>
+          </select>
+
+          <div id="apiKeyGroup" class="hidden">
+            <label class="field-label" for="byokKey">API Key (μένει μόνο στο sessionStorage του browser)</label>
+            <input id="byokKey" type="password" class="input" placeholder="AIza... ή sk-..." />
+          </div>
+
+          <button id="copilotRunBtn" class="btn btn-primary full-width" style="margin-top:0.9rem" data-i18n="copilotRunBtn">
+            ✨ Ανάλυση με AI Planner
+          </button>
+        </aside>
+
+        <div class="main-stage">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="copilotOutHeading">AI Planner Reasoning Trace &amp; Blue Team Output</h2>
+              <span id="copilotBadge" class="tag">READY</span>
+            </div>
+            <div id="copilotOutput" class="copilot-output">
+              <p class="hint" data-i18n="copilotEmpty">Πάτησε «Ανάλυση με AI Planner» για να δημιουργηθεί Threat Model, Planner Graph &amp; Hardening Code.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: MULTI-AGENT ARENA ==================== -->
+    <div id="tab-arena" class="tab-panel">
+      <section class="panel" style="margin-bottom:1.25rem;">
+        <div class="panel-header">
+          <div>
+            <h2 data-i18n="arenaTitle">Multi-Agent Live Arena: Red Planner Agent vs Blue Defender Agent</h2>
+            <p class="hint" style="margin-bottom:0;" data-i18n="arenaDesc">
+              Παρακολούθησε δύο εξειδικευμένους AI agents να συνεργάζονται σε κύκλους (Purple Team): ο Red Planner ελέγχει υποθέσεις βάσει Asset Graph και ο Blue Defender γράφει άμεσα Sigma rules &amp; patches.
+            </p>
+          </div>
+          <div class="action-row">
+            <select id="arenaScenario" class="select" style="width:auto;">
+              <option value="saas">SaaS Web App (JWT + API + DB)</option>
+              <option value="cloud">Cloud Native (Webhooks + IAM + Containers)</option>
+            </select>
+            <button id="arenaStartBtn" class="btn btn-primary" data-i18n="arenaStartBtn">▶ Εκκίνηση Arena</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="arena-grid">
+        <div class="panel arena-col red-col">
           <div class="panel-header">
-            <h2 data-i18n="siemHeading">Live SIEM / IDS Telemetry &amp; Detection Rules</h2>
-            <span id="mitreTags" class="mitre-tags"></span>
+            <h2>🔴 Red Planner Agent (Hypothesis &amp; Scope)</h2>
+            <span class="tag">ARTEX PLANNER</span>
           </div>
-          <div id="siemLog" class="siem-log">
-            <div class="log-empty" data-i18n="logEmpty">Αναμονή εκκίνησης προσομοίωσης...</div>
+          <div id="redFeed" class="agent-feed">
+            <div class="log-empty">Αναμονή εκκίνησης Arena...</div>
           </div>
-        </section>
+        </div>
 
-        <!-- Remediation Panel -->
-        <section class="panel remediation-panel">
-          <h2 data-i18n="remediationHeading">Προτάσεις Θωράκισης (Blue Team Remediation)</h2>
-          <ul id="remediationList" class="remediation-list"></ul>
-        </section>
-      </div>
-    </section>
+        <div class="panel arena-col blue-col">
+          <div class="panel-header">
+            <h2>🔵 Blue Defender Agent (Sigma &amp; Hardening)</h2>
+            <span class="tag">SOC DEFENDER</span>
+          </div>
+          <div id="blueFeed" class="agent-feed">
+            <div class="log-empty">Αναμονή εκκίνησης Arena...</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 4: OWASP LLM GUARDRAILS LAB ==================== -->
+    <div id="tab-llmsec" class="tab-panel">
+      <section class="workspace-grid">
+        <aside class="panel">
+          <h2 data-i18n="guardTitle">OWASP Top 10 for LLMs — Guardrails Sandbox</h2>
+          <p class="hint" data-i18n="guardDesc">
+            Δοκίμασε πώς ένα AI agent (όπως το ARTEX) προστατεύεται από επιθέσεις σε LLMs. Ενεργοποίησε τα Guardrails και δες αν μπλοκάρεται το κάθε σενάριο.
+          </p>
+
+          <label class="field-label" for="llmAttackSelect">Επίθεση σε LLM (OWASP LLM Top 10)</label>
+          <select id="llmAttackSelect" class="select">
+            <option value="direct">LLM01: Direct Prompt Injection (System Override)</option>
+            <option value="indirect">LLM01: Indirect Prompt Injection (Hidden Webpage Text)</option>
+            <option value="tool">LLM08: Excessive Agency / Out-of-Scope Tool Call</option>
+            <option value="leak">LLM06: Sensitive Data / API Key Leakage</option>
+          </select>
+
+          <hr class="divider" />
+
+          <h2>ARTEX / AI Guardrails</h2>
+          <div id="guardrailList" class="defense-list"></div>
+
+          <button id="testGuardBtn" class="btn btn-primary full-width" data-i18n="testGuardBtn">
+            🧪 Δοκιμή Guardrails
+          </button>
+        </aside>
+
+        <div class="main-stage">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Guardrail Pipeline Execution Trace</h2>
+              <span id="guardOutcomeBadge" class="tag">IDLE</span>
+            </div>
+            <div id="guardInputPreview" class="code-box" style="margin-bottom:1rem;"></div>
+            <div id="guardTrace" class="siem-log">
+              <div class="log-empty">Επίλεξε σενάριο OWASP LLM και πάτησε «Δοκιμή Guardrails»...</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
     <p data-i18n="footerNote">
-      Εκπαιδευτικό &amp; αμυντικό περιβάλλον προσομοίωσης (Breach &amp; Attack Simulation). Δεν εκτελεί πραγματικές επιθέσεις. Powered by ARTEX Security Lab.
+      Εκπαιδευτικό &amp; αμυντικό περιβάλλον προσομοίωσης (Breach &amp; Attack Simulation / LLM Security). Δεν εκτελεί πραγματικές επιθέσεις. Powered by ARTEX Security Lab.
     </p>
   </footer>
 
   <script src="app.js"></script>
+  <script src="llm-modules.js"></script>
 </body>
 </html>

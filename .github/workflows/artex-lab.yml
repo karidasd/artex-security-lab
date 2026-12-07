@@ -97,11 +97,23 @@ jobs:
             --artex-status "${ARTEX_STATUS}" \
             --out-dir reports
 
+      - name: Generate AI Auto-Remediation Patches
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python3 scripts/ai_remediate.py --report reports/audit-report.json --out reports/ai-remediation.md
+
       - name: Publish Report to GitHub Actions Summary
         if: always()
         run: |
           if [ -f reports/audit-report.md ]; then
             cat reports/audit-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f reports/ai-remediation.md ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            cat reports/ai-remediation.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Upload Security Lab Report Artifact
