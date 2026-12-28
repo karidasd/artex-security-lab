@@ -40,5 +40,11 @@
     "score": 55,
     "findings": 4,
     "target": "isolated-lab"
+  },
+  {
+    "date": "2026-12-28",
+    "score": 55,
+    "findings": 4,
+    "target": "isolated-lab"
   }
 ]
